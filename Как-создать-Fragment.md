@@ -1,3 +1,4 @@
+```
 class RecipeDetailsFragment: Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -7,3 +8,4 @@ class RecipeDetailsFragment: Fragment() {
         return inflater.inflate(R.layout.activity_recipe, container, false)
     }
 }
+```

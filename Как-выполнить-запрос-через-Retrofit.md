@@ -77,4 +77,50 @@ object RetrofitClient {
 }
 ```
 вместо `http://pargevdotnet.ru/` указать имя хоста вашего сервера
-## Шаг 5. Добавить класс-фабрику
+## Шаг 6. Добавить имплементацию протокола Callback на экран
+На экран, на котором будет выполняться запрос добавить имплементацию протокола Callback, Пример для экрана CreateActivity:
+```
+import retrofit2.Callback
+
+class CreateActivity : AppCompatActivity(), Callback<RegistrationResponse> {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.dialog_window)
+    }
+}
+```
+После добавления появится ошибка, необходимо реализовать методы onResponse и onFailure
+Проще всего это сделать через Show Context Actions -> Implement methods
+```
+class CreateActivity : AppCompatActivity(), Callback<RegistrationResponse> {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.dialog_window)
+    }
+
+    override fun onResponse(
+        call: Call<RegistrationResponse>,
+        response: Response<RegistrationResponse>
+    ) {
+        val model = response.body()
+        if(model != null) {
+            // Обработать результат запроса
+            // В model будет лежать результат запроса
+        }
+    }
+
+    override fun onFailure(call: Call<RegistrationResponse>, t: Throwable) {
+        // Здесь обработать ошибку, например показать Snackbar
+    }
+}
+```
+Метод onResponse будет вызываться при успешном выполнении запроса, в нем необходимо описать логику которая будет выполняться после получения результата запроса
+Метод onFailure будет вызываться в случае ошибки, например если нет интернета
+## Шаг 7. Вызвать запрос в коде
+Добавить вызов запроса, например на клик по кнопке
+```
+fun onClick(view: View) {
+        val user = User("admin11", "admin11")
+        RetrofitClient.apiService.createUser(user).enqueue(this)
+}
+```
